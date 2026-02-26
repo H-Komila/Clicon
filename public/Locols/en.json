@@ -1,0 +1,20 @@
+{
+    "nav":{
+        "title": "Black",
+        "title1": "Friday",
+        "title2": "Up to",
+        "title3": "Off",
+        "title4": "Shop now",
+        "text": "Welcome to Clicon online eCommerce store. ",
+        "text1": "Follow use:",
+        "text2": "Search for anything..."
+    },
+
+    "header":{
+        "title": "All Category",
+        "title1": "Track Order",
+        "title2": "Compare",
+        "title3": "Customer Support",
+        "title4": "Need Help"
+    }
+}

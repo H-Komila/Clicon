@@ -1,121 +1,76 @@
-import React, { useState, useEffect } from 'react';
-import './App.css';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React from 'react';
+import { motion } from 'framer-motion';
+import Logo from './Nav/images/logo.png'; // Yo'l to'g'riligiga ishonch hosil qiling
 
-// Komponentlarni import qilish
-import Nav from './components/Nav/Nav';
-import Article from './components/Article/Article';
-import ShoppingCart from './components/ShoppingCart/ShoppingCart';
-import Header from './components/Header/Header';
-import Hero from './components/Hero/Hero';
-import Wishlist from './components/Wishlist/Wishlist';
-import Footer from './components/Footear/Footear';
-import Loader from './components/Loader/Loader'; // Loader komponentingiz
-
-const App = () => {
-  // --- STATE-LAR ---
-  const [cartItems, setCartItems] = useState([]);
-  const [wishlistItems, setWishlistItems] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  // --- LOADER EFFEKTI ---
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000); // 2 soniyadan keyin sayt ochiladi
-    return () => clearTimeout(timer);
-  }, []);
-
-  // --- SAVAT FUNKSIYALARI ---
-  const handleAddToCart = (product) => {
-    setCartItems((prevItems) => {
-      const isExist = prevItems.find((item) => item.id === product.id);
-      if (isExist) {
-        return prevItems.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...prevItems, { ...product, quantity: 1 }];
-    });
-  };
-
-  const handleRemoveFromCart = (productId) => {
-    setCartItems(cartItems.filter(item => item.id !== productId));
-  };
-
-  // --- WISHLIST (TANLANGANLAR) FUNKSIYASI ---
-  const handleToggleWishlist = (product) => {
-    setWishlistItems((prev) => {
-      const isExist = prev.find(item => item.id === product.id);
-      if (isExist) {
-        return prev.filter(item => item.id !== product.id); // Bor bo'lsa o'chiradi
-      }
-      return [...prev, product]; // Yo'q bo'lsa qo'shadi
-    });
-  };
-
-  // --- QIDIRUV FUNKSIYASI ---
-  const handleSearch = (value) => {
-    setSearchTerm(value.toLowerCase());
-  };
-
-  // Savatdagi umumiy mahsulotlar soni
-  const totalCartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-
-  // Agar yuklanish holatida bo'lsa, faqat Loader chiqadi
-  if (loading) {
-    return <Loader />;
-  }
-
+const Loader = () => {
   return (
-    <Router>
-      {/* Navigatsiya qismi */}
-      <Nav 
-        cartCount={totalCartCount} 
-        wishlistCount={wishlistItems.length} 
-        onSearch={handleSearch} 
-      />
-      
-      <main className="min-h-[80vh]">
-        <Routes>
-          {/* Asosiy sahifa */}
-          <Route path="/" element={
-            <> 
-              <Header />
-              <Hero />
-              <Article 
-                searchTerm={searchTerm}
-                onAddToCart={handleAddToCart} 
-                onAddToWishlist={handleToggleWishlist} 
-                wishlistItems={wishlistItems}
-              />
-            </>
-          } />
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#f8fafc]">
+      <div className="relative flex items-center justify-center">
+        
+        {/* 1. Tashqi neonli aylana */}
+        <motion.div
+          animate={{
+            rotate: 360,
+            borderRadius: ["50% 50%", "40% 60%", "60% 40%", "50% 50%"],
+          }}
+          transition={{
+            rotate: { repeat: Infinity, duration: 2, ease: "linear" },
+            borderRadius: { repeat: Infinity, duration: 1.5, ease: "easeInOut" }
+          }}
+          className="absolute w-32 h-32 border-t-4 border-b-4 border-[#FA8232] shadow-[0_0_20px_rgba(250,130,50,0.4)]"
+        />
 
-          {/* Savatcha sahifasi */}
-          <Route path="/cart" element={
-            <ShoppingCart 
-              cartItems={cartItems} 
-              onRemove={handleRemoveFromCart} 
+        {/* 2. Ichki teskari aylanuvchi halqa */}
+        <motion.div
+          animate={{ rotate: -360 }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+          className="absolute w-24 h-24 border-r-4 border-l-4 border-[#1B6392] rounded-full opacity-60"
+        />
+
+        {/* 3. Markaziy Logo animatsiyasi */}
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0.5 }}
+          animate={{ 
+            scale: [0.8, 1.1, 0.8],
+            opacity: [0.5, 1, 0.5] 
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 2,
+            ease: "easeInOut"
+          }}
+          className="z-10 bg-white p-4 rounded-full shadow-xl"
+        >
+          <img src={Logo} alt="Loading..." className="h-10 w-auto object-contain" />
+        </motion.div>
+      </div>
+
+      {/* 4. Pastdagi yuklanish matni */}
+      <motion.div 
+        className="mt-12 flex flex-col items-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+      >
+        <div className="text-[#1B6392] font-bold tracking-[0.3em] text-sm uppercase mb-2">
+          Loading
+        </div>
+        <div className="flex gap-1">
+          {[0, 1, 2].map((i) => (
+            <motion.span
+              key={i}
+              animate={{ 
+                scale: [1, 1.5, 1],
+                backgroundColor: ["#1B6392", "#FA8232", "#1B6392"] 
+              }}
+              transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.2 }}
+              className="w-2 h-2 rounded-full"
             />
-          } />
-
-          {/* Sevimlilar sahifasi */}
-          <Route path="/wishlist" element={
-            <Wishlist 
-              wishlistItems={wishlistItems} 
-              onRemove={handleToggleWishlist} 
-              onAddToCart={handleAddToCart}
-            />
-          } />
-        </Routes>
-      </main>
-
-      {/* Footer qismi */}
-      <Footer />
-    </Router>
+          ))}
+        </div>
+      </motion.div>
+    </div>
   );
 };
 
-export default App;
+export default Loader;

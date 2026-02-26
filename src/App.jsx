@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import './App.css'
+import React, { useState, useEffect } from 'react';
+import './App.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Komponentlarni import qilish
 import Nav from './components/Nav/Nav';
 import Article from './components/Article/Article';
 import ShoppingCart from './components/ShoppingCart/ShoppingCart';
@@ -8,14 +10,24 @@ import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import Wishlist from './components/Wishlist/Wishlist';
 import Footer from './components/Footear/Footear';
+import Loader from  './components/Loader'
 
 const App = () => {
+  // --- STATE-LAR ---
   const [cartItems, setCartItems] = useState([]);
   const [wishlistItems, setWishlistItems] = useState([]);
-  // 1. Qidiruv so'zi uchun state qo'shdik
   const [searchTerm, setSearchTerm] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  // Savatga qo'shish
+  // --- LOADER EFFEKTI ---
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 3000); // 2 soniyadan keyin sayt ochiladi
+    return () => clearTimeout(timer);
+  }, []);
+
+  // --- SAVAT FUNKSIYALARI ---
   const handleAddToCart = (product) => {
     setCartItems((prevItems) => {
       const isExist = prevItems.find((item) => item.id === product.id);
@@ -28,69 +40,80 @@ const App = () => {
     });
   };
 
-  // Savatdan o'chirish
   const handleRemoveFromCart = (productId) => {
     setCartItems(cartItems.filter(item => item.id !== productId));
   };
 
-  // Tanlanganlarga qo'shish yoki o'chirish
+  // --- WISHLIST (TANLANGANLAR) FUNKSIYASI ---
   const handleToggleWishlist = (product) => {
     setWishlistItems((prev) => {
       const isExist = prev.find(item => item.id === product.id);
       if (isExist) {
-        return prev.filter(item => item.id !== product.id);
+        return prev.filter(item => item.id !== product.id); // Bor bo'lsa o'chiradi
       }
-      return [...prev, product];
+      return [...prev, product]; // Yo'q bo'lsa qo'shadi
     });
   };
 
-  // 2. Navdan keladigan qidiruv so'zini qabul qiluvchi funksiya
+  // --- QIDIRUV FUNKSIYASI ---
   const handleSearch = (value) => {
     setSearchTerm(value.toLowerCase());
   };
 
+  // Savatdagi umumiy mahsulotlar soni
   const totalCartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+  // Agar yuklanish holatida bo'lsa, faqat Loader chiqadi
+  if (loading) {
+    return <Loader />;
+  }
 
   return (
     <Router>
-      {/* 3. Navga onSearch funksiyasini yuboramiz */}
+      {/* Navigatsiya qismi */}
       <Nav 
         cartCount={totalCartCount} 
         wishlistCount={wishlistItems.length} 
         onSearch={handleSearch} 
       />
       
-      <Routes>
-        <Route path="/" element={
-          <> 
-            <Header />
-            <Hero />
-            <Article 
-              searchTerm={searchTerm}
-              onAddToCart={handleAddToCart} 
-              onAddToWishlist={handleToggleWishlist} 
-              wishlistItems={wishlistItems}
+      <main className="min-h-[80vh]">
+        <Routes>
+          {/* Asosiy sahifa */}
+          <Route path="/" element={
+            <> 
+              <Header />
+              <Hero />
+              <Article 
+                searchTerm={searchTerm}
+                onAddToCart={handleAddToCart} 
+                onAddToWishlist={handleToggleWishlist} 
+                wishlistItems={wishlistItems}
+              />
+            </>
+          } />
+
+          {/* Savatcha sahifasi */}
+          <Route path="/cart" element={
+            <ShoppingCart 
+              cartItems={cartItems} 
+              onRemove={handleRemoveFromCart} 
             />
-            
-          </>
-        } />
+          } />
 
-        <Route path="/cart" element={
-          <ShoppingCart 
-            cartItems={cartItems} 
-            onRemove={handleRemoveFromCart} 
-          />
-        } />
+          {/* Sevimlilar sahifasi */}
+          <Route path="/wishlist" element={
+            <Wishlist 
+              wishlistItems={wishlistItems} 
+              onRemove={handleToggleWishlist} 
+              onAddToCart={handleAddToCart}
+            />
+          } />
+        </Routes>
+      </main>
 
-        <Route path="/wishlist" element={
-          <Wishlist 
-            wishlistItems={wishlistItems} 
-            onRemove={handleToggleWishlist} 
-            onAddToCart={handleAddToCart}
-          />
-        } />
-      </Routes>
-      <Footer/>
+      {/* Footer qismi */}
+      <Footer />
     </Router>
   );
 };

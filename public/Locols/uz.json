@@ -8,5 +8,29 @@
     "text": "Clicon onlayn do‘koniga xush kelibsiz.",
     "text1": "Bizni kuzating:",
     "text2": "Istalgan narsani qidiring..."
+  },
+  "header": {
+    "title": "Barcha kategoriyalar",
+    "title1": "Buyurtmani kuzatish",
+    "title2": "Taqqoslash",
+    "title3": "Mijozlar qo‘llab-quvvatlashi",
+    "title4": "Yordam kerak"
+  },
+  "hero": {
+    "title": "Xbox Konsollari",
+    "title1": "O‘YNASH UCHUN ENG YAXSHI JOY",
+    "title2": "Tanlangan Xbox o‘yinlariga 50% gacha chegirma. 2 USD evaziga 3 oylik PC Game Pass oling.",
+    "btn": "Hozir xarid qiling",
+    "text": "Yozgi chegirmalar",
+    "text1": "Yangi Google Pixel 6 Pro",
+    "text2": "Xiaomi FlipBuds Pro",
+    "text3": "Tezkor yetkazib berish",
+    "text4": "24 soat ichida yetkazib berish",
+    "text5": "24 soat ichida qaytarish",
+    "text6": "100% pulni qaytarish kafolati",
+    "text7": "Xavfsiz to‘lov",
+    "text8": "Pulingiz xavfsiz",
+    "text9": "24/7 qo‘llab-quvvatlash",
+    "text10": "Jonli aloqa / xabar"
   }
 }

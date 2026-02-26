@@ -7,8 +7,10 @@
     padding: 10px;
     
 }
+body{
+    background: #bababa50;
+}
 
 *{
     text-decoration: none;
-    
 }

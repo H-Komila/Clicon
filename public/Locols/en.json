@@ -16,5 +16,23 @@
         "title2": "Compare",
         "title3": "Customer Support",
         "title4": "Need Help"
+    },
+
+    "hero": {
+        "title": "Xbox Consoles",
+        "title1": "THE BEST PLACE TO PLAY",
+        "title2": "Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.",
+        "btn": "Shop now",
+        "text": "Summer Sales",
+        "text1": "New Google Pixel 6 Pro",
+        "text2": "Xiaomi FlipBuds Pro",
+        "text3": "Fasted Delivery",
+        "text4": "Delivery in 24/H",
+        "text5": "24 Hours Return",
+        "text6": "100% money-back guarantee",
+        "text7": "Secure Payment",
+        "text8": "Your money is safe",
+        "text9": "Support 24/7",
+        "text10": "Live contact/message"
     }
 }

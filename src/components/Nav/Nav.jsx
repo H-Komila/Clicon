@@ -2,64 +2,53 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaTwitter, FaFacebookF, FaPinterestP, FaGithubAlt, 
-  FaInstagram, FaSearch, FaCartArrowDown, FaHeart, 
-  FaUser, FaBars, FaTimes, FaYoutube 
+  FaTwitter, FaFacebookF, FaInstagram, FaSearch, 
+  FaCartArrowDown, FaRegHeart, FaUser, FaBars, FaTimes, FaYoutube 
 } from "react-icons/fa";
-import Rasm from "./images/logo.png";
+import { Link } from 'react-router-dom';
+import Rasm from "./images/logo.png"; // Logo yo'lini tekshiring
 
-const Nav = () => {
+const Nav = ({ cartCount, wishlistCount, onSearch }) => {
+   
+  
   const { t, i18n } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false); // Burger menyu uchun
-  const [search, setSearch] = useState(""); // Search uchun
-  const [cartCount, setCartCount] = useState(0); // Savatcha soni
-  const [wishlistCount, setWishlistCount] = useState(0); // Sevimlilar soni
+  const [isOpen, setIsOpen] = useState(false); // Mobil menyu uchun
+  const [search, setSearch] = useState("");
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+    setSearch(value);
+    onSearch(value); // Har bir harf yozilganda filtrlash uchun
+  };
 
   const changeLanguage = (e) => {
     i18n.changeLanguage(e.target.value);
   };
+  
 
   return (
-    <nav className='w-full font-sans'>
-      {/* 1. TOP BAR (Reklama qismi) */}
-      <div className='bg-black/90 text-white py-2 hidden md:block'>
-        <div className='container  flex justify-between items-center'>
-          <div className='flex gap-3'>
-            <span className='px-3 py-1 bg-amber-300 text-black text-[12px] font-bold rounded-full animate-pulse'>
-              {t('nav.title')}
-            </span>
-            <span className='px-3 py-1 bg-white/20 text-[12px] rounded-full'>
-              {t('nav.title1')}
-            </span>
-          </div>
-          <div className='flex items-center gap-4'>
-            <p className='text-[11px] uppercase tracking-wider'>{t('nav.title2')}</p>
-            <span className='text-amber-400 font-bold text-xl'>59%</span>
-            <button className='bg-amber-300 text-black px-4 py-1 rounded-lg text-[12px] font-bold hover:bg-white transition-colors'>
-              {t('nav.title4')}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. SECONDARY BAR (Ijtimoiy tarmoqlar va Til) */}
-      <div className='bg-blue-600 text-white py-2 border-b border-blue-500'>
+    <nav className='w-full font-sans shadow-sm'>
+      {/* 1. TOP BAR (Qora reklama qismi) */}
+      <div className='bg-[#1B6392] text-white py-2 hidden md:block border-b border-white/10'>
         <div className='container mx-auto px-4 flex justify-between items-center'>
-          <p className='text-sm hidden sm:block'>{t('nav.text')}</p>
-          <div className='flex items-center gap-4 w-full sm:w-auto justify-between'>
-            <div className='flex gap-3 text-lg'>
-              <FaTwitter className="hover:text-amber-300 cursor-pointer" />
-              <FaFacebookF className="hover:text-amber-300 cursor-pointer" />
-              <FaInstagram className="hover:text-amber-300 cursor-pointer" />
-              <FaYoutube className="hover:text-amber-300 cursor-pointer" />
+          <p className='text-sm font-light'>Welcome to Clicon online eCommerce store.</p>
+          <div className='flex items-center gap-6'>
+            <div className='flex items-center gap-3'>
+              <span className='text-sm'>Follow us:</span>
+              <div className='flex gap-3'>
+                <FaTwitter className="hover:text-amber-400 cursor-pointer transition-colors" />
+                <FaFacebookF className="hover:text-amber-400 cursor-pointer transition-colors" />
+                <FaInstagram className="hover:text-amber-400 cursor-pointer transition-colors" />
+                <FaYoutube className="hover:text-amber-400 cursor-pointer transition-colors" />
+              </div>
             </div>
-            <div className='flex gap-2'>
-              <select onChange={changeLanguage} className='bg-transparent border border-white/30 rounded px-1 text-sm outline-none'>
-                <option className="text-black" value="en">EN</option>
-                <option className="text-black" value="uz">UZ</option>
-                <option className="text-black" value="ru">RU</option>
+            <div className='h-4 w-[1px] bg-white/30'></div>
+            <div className='flex gap-4 items-center'>
+              <select onChange={changeLanguage} className='bg-transparent text-sm outline-none cursor-pointer'>
+                <option className="text-black" value="en">Eng</option>
+                <option className="text-black" value="uz">Uzb</option>
+                <option className="text-black" value="ru">Rus</option>
               </select>
-              <select className='bg-transparent border border-white/30 rounded px-1 text-sm outline-none'>
+              <select className='bg-transparent text-sm outline-none cursor-pointer'>
                 <option className="text-black" value="usd">USD</option>
                 <option className="text-black" value="uzs">UZS</option>
               </select>
@@ -68,81 +57,127 @@ const Nav = () => {
         </div>
       </div>
 
-      {/* 3. MAIN NAV (Logo va Qidiruv) */}
-      <div className='bg-blue-600 shadow-md sticky top-0 z-50'>
-        <div className='container mx-auto px-4 py-4 flex justify-between items-center'>
+      {/* 2. MAIN NAV (Ko'k qism - Logo, Search, Icons) */}
+      <div className='bg-[#1B6392] py-5 sticky top-0 z-50 shadow-lg'>
+        <div className='container mx-auto px-4 flex justify-between items-center gap-4 text-white'>
           {/* Logo */}
           <div className='flex-shrink-0'>
-            <a href="#"><img src={Rasm} alt="Logo" className='h-10 md:h-12' /></a>
+            <Link to="/">
+              <img src={Rasm} alt="Clicon Logo" className='h-10 md:h-11' />
+            </Link>
           </div>
 
-          {/* Search (Desktop) */}
-          <div className='hidden md:flex flex-grow max-w-md mx-8 relative'>
-            <input 
-              type="text" 
-              placeholder={t("nav.text2")}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className='w-full border-2 border-white rounded-full py-2 px-5 focus:outline-none focus:border-amber-400 transition-all'
-            />
-            <button className='absolute right-3 top-1/2 -translate-y-1/2 text-white'>
-              <FaSearch size={20} />
-            </button>
-          </div>
+        {/* Search Bar (Desktop) */}
+<div className='hidden md:flex flex-grow max-w-2xl relative items-center'>
+  <div className="relative w-full group">
+    <input 
+      type="text" 
+      placeholder="Search for anything..."
+      value={search}
+      onChange={handleSearchChange}
+      className='w-full py-3 pl-5 pr-14 rounded-md focus:outline-none text-gray-800 placeholder:text-gray-200 border-2 border-transparent focus:border-amber-400 transition-all shadow-inner'
+    />
+    
+    {/* Qidiruv tugmasi (O'ng tarafdagi icon qismi) */}
+    <div className='absolute right-0 top-0 bottom-0 flex items-center pr-4'>
+      <div className="h-6 w-[1px] bg-gray-200 mr-3"></div> {/* Ajratuvchi chiziq */}
+      <button className='text-gray-300 hover:text-[#1B6392] transform hover:scale-110 transition-all duration-200'>
+        <FaSearch size={20} />
+      </button>
+    </div>
+  </div>
 
-          {/* Icons (Cart, Wishlist, User) */}
-          <div className='flex items-center gap-5 text-gray-700'>
-            <div className='relative cursor-pointer group' onClick={() => setWishlistCount(wishlistCount + 1)}>
-              <FaHeart size={24} className='group-hover:text-red-500 transition-colors' />
-              <span className='absolute -top-2 -right-2 bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full'>
-                {wishlistCount}
-              </span>
+  {/* Agar qidiruv natijasi bo'lsa, "X" tugmasini chiqarish (ixtiyoriy) */}
+  {search && (
+    <button 
+      onClick={() => {setSearch(""); onSearch("");}}
+      className="absolute right-16 text-gray-400 hover:text-red-500 transition-colors"
+    >
+      <FaTimes size={14} />
+    </button>
+  )}
+</div>
+
+          {/* Icons Group */}
+          <div className='flex items-center gap-5'> {/* <-- BU DIV QALIB KETGAN EDI */}
+            {/* Wishlist */}
+            <Link to="/wishlist" className="relative p-2 group">
+              <FaRegHeart size={26} className="group-hover:text-red-600 transition-all" />
+              {wishlistCount > 0 && (
+                <span className="absolute top-0 right-0 bg-[#FA8232] text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Shopping Cart */}
+            <Link to="/cart" className='relative p-2 group'>
+              <FaCartArrowDown size={26} className='group-hover:text-amber-400 transition-all' />
+              {cartCount > 0 && (
+                <span className='absolute top-0 right-0 bg-white text-[#1B6392] text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border border-[#1B6392]'>
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* User Account */}
+            <div className='hidden sm:block cursor-pointer group p-2'>
+              <FaUser size={26} className='group-hover:text-blue-200 transition-all' />
             </div>
-            <div className='relative cursor-pointer group' onClick={() => setCartCount(cartCount + 1)}>
-              <FaCartArrowDown size={24} className='group-hover:text-yellow-500 transition-colors' />
-              <span className='absolute -top-2 -right-2 bg-yellow-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full'>
-                {cartCount}
-              </span>
-            </div>
-            <FaUser size={24} className='hidden sm:block cursor-pointer hover:text-olive-300' />
-            
-            {/* Burger Menu Button (Mobile) */}
-            <button className='md:hidden' onClick={() => setIsOpen(!isOpen)}>
+
+            {/* Mobile Burger Button */}
+            <button className='md:hidden p-2' onClick={() => setIsOpen(!isOpen)}>
               {isOpen ? <FaTimes size={28} /> : <FaBars size={28} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* MOBILE MENU ANIMATION */}
+      {/* 3. CATEGORY BAR (Pastki oq qism) */}
+      <div className='bg-white border-b hidden md:block'>
+        <div className='container mx-auto px-4 py-3'>
+          <ul className='flex items-center gap-8 text-sm font-medium text-gray-600'>
+            <li className='text-[#1B6392] font-bold cursor-pointer hover:text-orange-500 transition-colors'>All Categories</li>
+            <li className='hover:text-[#1B6392] cursor-pointer transition-colors'>Track Order</li>
+            <li className='hover:text-[#1B6392] cursor-pointer transition-colors'>Customer Support</li>
+            <li className='hover:text-[#1B6392] cursor-pointer transition-colors'>Need Help?</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className='md:hidden bg-gray-50 border-b overflow-hidden'
-          >
-            <div className='p-4 space-y-4'>
-              <div className='relative'>
-                <input 
-                  type="text" 
-                  placeholder="Qidiruv..."
-                  className='w-full border p-2 rounded-lg outline-none'
-                />
-                <FaSearch className='absolute right-3 top-3 text-gray-400' />
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 bg-black/50 z-[55] md:hidden"
+            />
+            <motion.div 
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'tween', duration: 0.3 }}
+              className='fixed top-0 left-0 bottom-0 w-[80%] max-w-[300px] z-[60] bg-white md:hidden p-6 shadow-2xl text-black'
+            >
+              <div className='flex justify-between items-center mb-8 border-b pb-4'>
+                <img src={Rasm} alt="Logo" className='h-8 brightness-0' />
+                <button onClick={() => setIsOpen(false)} className='text-gray-500 hover:text-black'>
+                  <FaTimes size={24} />
+                </button>
               </div>
-              <ul className='space-y-3 font-semibold text-gray-600'>
-                <li className='hover:text-blue-500 transition-colors cursor-pointer'>Bosh sahifa</li>
-                <li className='hover:text-blue-500 transition-colors cursor-pointer'>Mahsulotlar</li>
-                <li className='hover:text-blue-500 transition-colors cursor-pointer'>Biz haqimizda</li>
-                <li className='hover:text-blue-500 transition-colors cursor-pointer'>Aloqa</li>
+              <ul className='space-y-6 text-lg font-semibold text-gray-800'>
+                <li onClick={() => setIsOpen(false)}><Link to="/" className="hover:text-[#1B6392]">Home</Link></li>
+                <li onClick={() => setIsOpen(false)}><Link to="/wishlist" className="hover:text-[#1B6392]">Wishlist ({wishlistCount})</Link></li>
+                <li onClick={() => setIsOpen(false)}><Link to="/cart" className="hover:text-[#1B6392]">Shopping Cart ({cartCount})</Link></li>
               </ul>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-     
     </nav>
   );
 };

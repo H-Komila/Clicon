@@ -54,7 +54,7 @@ const Article = ({ onAddToCart, onAddToWishlist, wishlistItems = [], searchTerm 
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 border border-gray-400 rounded-lg overflow-hidden">
             
-            {/* XBOX KARTA */}
+          
             {isXboxMatch && (
               <div className="col-span-2 lg:col-span-1 lg:row-span-2 p-4 md:p-6 border relative group">
                 <img src={Oyin} alt="Main" className="w-full h-48 md:h-64 object-contain mb-6 transition-all group-hover:scale-105" />
@@ -82,7 +82,7 @@ const Article = ({ onAddToCart, onAddToWishlist, wishlistItems = [], searchTerm 
               </div>
             )}
 
-            {/* KICHIK KARTALAR */}
+          
             {filteredProducts.map((item) => (
               <div key={item.id} className="p-3 md:p-4 border relative group bg-white overflow-hidden flex flex-col justify-between">
                 

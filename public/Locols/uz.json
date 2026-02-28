@@ -32,5 +32,61 @@
     "text8": "Pulingiz xavfsiz",
     "text9": "24/7 qo‘llab-quvvatlash",
     "text10": "Jonli aloqa / xabar"
+  },
+
+   "article": {
+    "notFound": "Hech qanday mahsulot topilmadi...",
+    "addToCart": "SAVATGA QO‘SHISH",
+    "addToCartMobile": "Savatga",
+
+    "badges": {
+      "soldOut": "SOTILIB BO‘LGAN",
+      "hot": "OMMABOP",
+      "off19": "19% CHEGIRMA",
+      "off32": "32% CHEGIRMA"
+    },
+
+    "products": {
+      "bose": "Bose Sport Earbuds - Simsiz quloqchinlar...",
+      "phone": "Simple Mobile 4G LTE Oldindan to‘lovli smartfon",
+      "tv": "4K UHD LED Smart TV Chromecast bilan...",
+      "sony": "Sony DSCHX8 Katta zoomli fotoapparat...",
+      "dell": "Dell Optiplex 7000x7480 All-in-One kompyuter",
+      "washer": "Portativ kir yuvish mashinasi, 11lbs sig‘im",
+      "engine": "2-Barrel Carburetor 2100 Engine",
+      "jbl": "JBL FLIP 4 - Suv o‘tkazmaydigan Bluetooth kolonkasi",
+      "xbox": "Xbox Series S - 512GB SSD Simsiz controller bilan"
+    }
+  },
+  "footer": {
+    "support": "Mijozlarni qo‘llab-quvvatlash:",
+    "topCategory": "Top Kategoriya",
+    "browseAll": "Barcha mahsulotlarni ko‘rish",
+    "quickLinks": "Tezkor havolalar",
+    "downloadApp": "Ilovani yuklab olish",
+    "getNow": "Hoziroq yuklab oling",
+    "popularTag": "Ommabop teglar",
+    "copyright": "Kinbo eCommerce Template © 2026. Dizayn: Templatecookie",
+    "privacy": "Maxfiylik siyosati",
+    "terms": "Foydalanish shartlari",
+
+    "categories": {
+      "computer": "Kompyuter & Noutbuk",
+      "smartphone": "Smartfon",
+      "headphone": "Quloqchin",
+      "accessories": "Aksessuarlar",
+      "camera": "Kamera & Foto",
+      "tv": "TV & Uy jihozlari"
+    },
+
+    "links": {
+      "shop": "Mahsulotlar",
+      "cart": "Savat",
+      "wishlist": "Sevimlilar",
+      "compare": "Taqqoslash",
+      "track": "Buyurtmani kuzatish",
+      "help": "Mijozlarga yordam",
+      "about": "Biz haqimizda"
+    }
   }
 }

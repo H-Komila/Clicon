@@ -34,5 +34,29 @@
         "text8": "Your money is safe",
         "text9": "Support 24/7",
         "text10": "Live contact/message"
+    },
+     "article": {
+    "notFound": "No products found...",
+    "addToCart": "ADD TO CART",
+    "addToCartMobile": "Add to cart",
+
+    "badges": {
+      "soldOut": "SOLD OUT",
+      "hot": "HOT",
+      "off19": "19% OFF",
+      "off32": "32% OFF"
+    },
+
+    "products": {
+      "bose": "Bose Sport Earbuds - Wireless Earphones...",
+      "phone": "Simple Mobile 4G LTE Prepaid Smartphone",
+      "tv": "4K UHD LED Smart TV with Chromecast...",
+      "sony": "Sony DSCHX8 High Zoom Point & Shoot...",
+      "dell": "Dell Optiplex 7000x7480 All-in-One Computer",
+      "washer": "Portable Washing Machine, 11lbs capacity",
+      "engine": "2-Barrel Carburetor Carb 2100 Engine",
+      "jbl": "JBL FLIP 4 - Waterproof Portable Bluetooth",
+      "xbox": "Xbox Series S - 512GB SSD Console with Wireless Controller"
     }
+  }
 }

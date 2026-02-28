@@ -33,5 +33,62 @@
     "text8": "Ваши деньги в безопасности",
     "text9": "Поддержка 24/7",
     "text10": "Онлайн-чат / сообщение"
+  },
+
+   "article": {
+    "notFound": "Товары не найдены...",
+    "addToCart": "ДОБАВИТЬ В КОРЗИНУ",
+    "addToCartMobile": "В корзину",
+
+    "badges": {
+      "soldOut": "РАСПРОДАНО",
+      "hot": "ХИТ",
+      "off19": "СКИДКА 19%",
+      "off32": "СКИДКА 32%"
+    },
+
+    "products": {
+      "bose": "Bose Sport Earbuds - Беспроводные наушники...",
+      "phone": "Simple Mobile 4G LTE Смартфон",
+      "tv": "4K UHD LED Smart TV с Chromecast...",
+      "sony": "Sony DSCHX8 Фотоаппарат с большим зумом...",
+      "dell": "Dell Optiplex 7000x7480 Моноблок",
+      "washer": "Портативная стиральная машина, 11 фунтов",
+      "engine": "2-камерный карбюратор 2100 Engine",
+      "jbl": "JBL FLIP 4 - Водонепроницаемая Bluetooth колонка",
+      "xbox": "Xbox Series S - 512GB SSD с беспроводным контроллером"
+    }
+  },
+
+  "footer": {
+    "support": "Поддержка клиентов:",
+    "topCategory": "Популярные категории",
+    "browseAll": "Посмотреть все товары",
+    "quickLinks": "Быстрые ссылки",
+    "downloadApp": "Скачать приложение",
+    "getNow": "Скачать сейчас",
+    "popularTag": "Популярные теги",
+    "copyright": "Kinbo eCommerce Template © 2026. Дизайн от Templatecookie",
+    "privacy": "Политика конфиденциальности",
+    "terms": "Условия использования",
+
+    "categories": {
+      "computer": "Компьютеры и ноутбуки",
+      "smartphone": "Смартфоны",
+      "headphone": "Наушники",
+      "accessories": "Аксессуары",
+      "camera": "Камеры и фото",
+      "tv": "Телевизоры и техника для дома"
+    },
+
+    "links": {
+      "shop": "Магазин",
+      "cart": "Корзина",
+      "wishlist": "Избранное",
+      "compare": "Сравнение",
+      "track": "Отследить заказ",
+      "help": "Помощь клиентам",
+      "about": "О нас"
+    }
   }
 }
